@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "224255662818",
+    "project_id": "pocket-money-71e00",
+    "storage_bucket": "pocket-money-71e00.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:224255662818:android:b7a1eafe65639c527adcbb",
+        "android_client_info": {
+          "package_name": "com.pocket.money"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB5J61FU4iPYkStW8nGJgDSmafKftZ3c5I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
