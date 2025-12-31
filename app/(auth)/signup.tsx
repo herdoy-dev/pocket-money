@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { View, Text, TextInput, TouchableOpacity, Alert } from "react-native";
+import { View, Text, TextInput, TouchableOpacity, Alert, KeyboardAvoidingView, ScrollView, Platform, ImageBackground } from "react-native";
 import { Link, router } from "expo-router";
 import ThemeButton from "@/components/ui/ThemeButton";
 import { signUp } from "@/lib/authService";
@@ -34,65 +34,80 @@ export default function SignupScreen() {
   };
 
   return (
-    <View className="flex-1 bg-white px-6 justify-center">
-      <Text className="text-3xl font-bold text-gray-900 mb-2">Create Account</Text>
-      <Text className="text-gray-500 mb-8">Sign up to get started</Text>
+    <ImageBackground
+      source={require("@/assets/images/auth_bg.jpg")}
+      className="flex-1"
+      resizeMode="cover"
+    >
+      <KeyboardAvoidingView
+        className="flex-1"
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+      >
+        <ScrollView
+          contentContainerStyle={{ flexGrow: 1, paddingTop: 60, paddingBottom: 40 }}
+          keyboardShouldPersistTaps="handled"
+          className="px-6"
+        >
+          <Text className="text-3xl font-bold text-white mb-2">Create Account</Text>
+          <Text className="text-gray-300 mb-8">Sign up to get started</Text>
 
-      <View className="mb-4">
-        <Text className="text-gray-700 mb-2 font-medium">Full Name</Text>
-        <TextInput
-          className="border border-gray-300 rounded-lg px-4 py-3 text-gray-900"
-          placeholder="Enter your full name"
-          placeholderTextColor="#9CA3AF"
-          value={fullName}
-          onChangeText={setFullName}
-          editable={!isLoading}
-        />
-      </View>
+          <View className="mb-4">
+            <Text className="text-white mb-2 font-medium">Full Name</Text>
+            <TextInput
+              className="border border-white/30 bg-white/10 rounded-lg px-4 py-3 text-white"
+              placeholder="Enter your full name"
+              placeholderTextColor="rgba(255,255,255,0.5)"
+              value={fullName}
+              onChangeText={setFullName}
+              editable={!isLoading}
+            />
+          </View>
 
-      <View className="mb-4">
-        <Text className="text-gray-700 mb-2 font-medium">Email</Text>
-        <TextInput
-          className="border border-gray-300 rounded-lg px-4 py-3 text-gray-900"
-          placeholder="Enter your email"
-          placeholderTextColor="#9CA3AF"
-          keyboardType="email-address"
-          autoCapitalize="none"
-          value={email}
-          onChangeText={setEmail}
-          editable={!isLoading}
-        />
-      </View>
+          <View className="mb-4">
+            <Text className="text-white mb-2 font-medium">Email</Text>
+            <TextInput
+              className="border border-white/30 bg-white/10 rounded-lg px-4 py-3 text-white"
+              placeholder="Enter your email"
+              placeholderTextColor="rgba(255,255,255,0.5)"
+              keyboardType="email-address"
+              autoCapitalize="none"
+              value={email}
+              onChangeText={setEmail}
+              editable={!isLoading}
+            />
+          </View>
 
-      <View className="mb-6">
-        <Text className="text-gray-700 mb-2 font-medium">Password</Text>
-        <TextInput
-          className="border border-gray-300 rounded-lg px-4 py-3 text-gray-900"
-          placeholder="Create a password"
-          placeholderTextColor="#9CA3AF"
-          secureTextEntry
-          value={password}
-          onChangeText={setPassword}
-          editable={!isLoading}
-        />
-      </View>
+          <View className="mb-6">
+            <Text className="text-white mb-2 font-medium">Password</Text>
+            <TextInput
+              className="border border-white/30 bg-white/10 rounded-lg px-4 py-3 text-white"
+              placeholder="Create a password"
+              placeholderTextColor="rgba(255,255,255,0.5)"
+              secureTextEntry
+              value={password}
+              onChangeText={setPassword}
+              editable={!isLoading}
+            />
+          </View>
 
-      <ThemeButton
-        title={isLoading ? "Creating Account..." : "Sign Up"}
-        className="mb-4"
-        onPress={handleSignUp}
-        disabled={isLoading}
-      />
+          <ThemeButton
+            title={isLoading ? "Creating Account..." : "Sign Up"}
+            className="mb-4"
+            onPress={handleSignUp}
+            disabled={isLoading}
+          />
 
-      <View className="flex-row justify-center">
-        <Text className="text-gray-500">Already have an account? </Text>
-        <Link href="/(auth)/login" asChild>
-          <TouchableOpacity disabled={isLoading}>
-            <Text className="text-blue-500 font-semibold">Sign In</Text>
-          </TouchableOpacity>
-        </Link>
-      </View>
-    </View>
+          <View className="flex-row justify-center mb-6">
+            <Text className="text-gray-300">Already have an account? </Text>
+            <Link href="/(auth)/login" asChild>
+              <TouchableOpacity disabled={isLoading}>
+                <Text className="text-pink-500 font-semibold">Sign In</Text>
+              </TouchableOpacity>
+            </Link>
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </ImageBackground>
   );
 }
 

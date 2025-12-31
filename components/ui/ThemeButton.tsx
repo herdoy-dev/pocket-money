@@ -7,7 +7,7 @@ interface ThemeButtonProps extends TouchableOpacityProps {
 export default function ThemeButton({ title, className, disabled, ...props }: ThemeButtonProps) {
   return (
     <TouchableOpacity
-      className={`bg-blue-500 rounded-lg py-4 ${disabled ? "opacity-50" : ""} ${className || ""}`}
+      className={`bg-pink-500 rounded-lg py-4 ${disabled ? "opacity-50" : ""} ${className || ""}`}
       disabled={disabled}
       {...props}
     >
